@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html data-page-node-id="6w8Rl1iZvA66zGmqNwHehg" lang="en"><head data-page-node-id="tTVXtbFMrM1caLkvaOAqZO">
+<meta data-page-node-id="cGv9VRnIVZF6Y59z8ZqVVF" charset="UTF-8">
+<meta data-page-node-id="eIRFSHnJNAUXACFzYUSMAx" name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-page-node-id="zRC3Fq1K2A7USgEOUtz8XR" data-pnid-children="LIY1LGn54EOnsXVVlusNZN">InkCard — Your E-Paper, Your Canvas</title>
+<meta data-page-node-id="tyyS123zf8XLeL2lTXgJOC" name="description" content="InkCard is the companion app for e-paper badges, photo frames and fridge magnets. Design your own content and project it to the screen in one tap.">
+<style data-page-node-id="z1n33w6AaVgPK2Fm7EADNW" data-pnid-children="QHXMGdkbBJ3ePdKc355zm0">
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f5f5f7;
+    --text: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --accent: #0071e3;
+    --radius: 18px;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* ===== Nav ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 48px;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+  }
+  nav .logo {
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  nav .logo svg { width: 20px; height: 20px; }
+  nav a.nav-link {
+    font-size: 12px;
+    color: rgba(0,0,0,0.8);
+    transition: color .3s;
+  }
+  nav a.nav-link:hover { color: #000; }
+  @media (max-width: 640px) { nav a.nav-link { display: none; } }
+  .lang-select {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 980px;
+    border: 1px solid rgba(0,0,0,0.18);
+    background: rgba(255,255,255,0.9);
+    color: #1d1d1f;
+    cursor: pointer;
+    outline: none;
+    transition: border-color .25s;
+  }
+  .lang-select:hover { border-color: rgba(0,0,0,0.4); }
+  @media (max-width: 640px) {
+    .lang-select { font-size: 11px; padding: 4px 8px; right: 12px; }
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .eyebrow {
+    font-size: 17px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 12px;
+    letter-spacing: 0.01em;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 9vw, 96px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    background: linear-gradient(180deg, #1d1d1f 0%, #4b4b50 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .sub {
+    font-size: clamp(19px, 2.6vw, 28px);
+    color: var(--text-secondary);
+    margin-top: 18px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    max-width: 680px;
+  }
+  .hero .cta-row {
+    display: flex;
+    gap: 16px;
+    margin-top: 44px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 980px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: transform .25s ease, box-shadow .25s ease, background .25s;
+    cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0,113,227,0.35);
+  }
+  .btn-primary:hover { background: #0077ed; box-shadow: 0 8px 24px rgba(0,113,227,0.45); }
+  .btn-ghost {
+    background: rgba(0,0,0,0.05);
+    color: var(--text);
+  }
+  .btn-ghost:hover { background: rgba(0,0,0,0.09); }
+  .btn svg { width: 20px; height: 20px; }
+
+  /* Hero device mockup */
+  .device {
+    margin-top: 72px;
+    width: min(420px, 82vw);
+    aspect-ratio: 3 / 4;
+    border-radius: 32px;
+    background: linear-gradient(145deg, #fdfdfd, #ececf0);
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow:
+      0 40px 80px rgba(0,0,0,0.12),
+      0 10px 30px rgba(0,0,0,0.08),
+      inset 0 1px 0 rgba(255,255,255,0.8);
+    padding: 18px;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .device .screen {
+    width: 100%; height: 100%;
+    border-radius: 20px;
+    background: #fbf9f4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    box-shadow: inset 0 0 24px rgba(0,0,0,0.05);
+    position: relative;
+  }
+  .device .screen::after {
+    content: "";
+    position: absolute; inset: 0;
+    border-radius: 20px;
+    background: repeating-linear-gradient(45deg, transparent 0 3px, rgba(0,0,0,0.008) 3px 4px);
+    pointer-events: none;
+  }
+  .ink-word {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-weight: 700;
+    font-size: clamp(34px, 6.5vw, 52px);
+    letter-spacing: 0.02em;
+    color: #1d1d1f;
+  }
+  .ink-word .r { color: #c8102e; }
+  .ink-word .y { color: #d8a400; }
+  .device .screen .divider {
+    width: 46%; height: 3px;
+    background: #1d1d1f;
+  }
+  .device .screen .tagline {
+    font-size: 13px;
+    color: #3c3c3c;
+    letter-spacing: 0.3em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* ===== Features ===== */
+  section.features { background: var(--bg); padding: 120px 24px; }
+  .section-head { text-align: center; max-width: 720px; margin: 0 auto 72px; }
+  .section-head h2 {
+    font-size: clamp(36px, 5.5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  .section-head p {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-top: 14px;
+  }
+  .grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--bg-alt);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+  .card .icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: rgba(0,113,227,0.1);
+    color: var(--accent);
+  }
+  .card .icon svg { width: 26px; height: 26px; }
+  .card h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .card p { font-size: 15px; color: var(--text-secondary); }
+
+  /* ===== Dark section ===== */
+  section.dark {
+    background: #000;
+    color: #f5f5f7;
+    padding: 140px 24px;
+    text-align: center;
+  }
+  section.dark h2 {
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    background: linear-gradient(180deg, #f5f5f7, #86868b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  section.dark p {
+    font-size: 19px;
+    color: #86868b;
+    max-width: 640px;
+    margin: 20px auto 0;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: center;
+    gap: clamp(28px, 6vw, 80px);
+    margin-top: 56px;
+    flex-wrap: wrap;
+  }
+  .spec { min-width: 120px; }
+  .spec .num {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f5f5f7;
+  }
+  .spec .label { font-size: 13px; color: #86868b; margin-top: 4px; }
+
+  /* ===== Download ===== */
+  section.download {
+    background: var(--bg-alt);
+    padding: 120px 24px;
+    text-align: center;
+  }
+  section.download h2 {
+    font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  section.download .sub {
+    color: var(--text-secondary);
+    font-size: 17px;
+    margin-top: 12px;
+  }
+  .store-badges {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .store-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 22px;
+    border-radius: 12px;
+    background: #000;
+    color: #fff;
+    transition: transform .25s ease, box-shadow .25s ease;
+    min-width: 190px;
+  }
+  .store-badge:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+  }
+  .store-badge svg { width: 28px; height: 28px; flex-shrink: 0; }
+  .store-badge .txt { text-align: left; line-height: 1.15; }
+  .store-badge .txt .small { display: block; font-size: 10px; opacity: .75; text-transform: uppercase; letter-spacing: 0.04em; }
+  .store-badge .txt .big { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+
+  footer {
+    background: var(--bg-alt);
+    border-top: 1px solid rgba(0,0,0,0.08);
+    padding: 32px 24px 48px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  footer a { color: var(--accent); }
+  footer .links { margin-bottom: 10px; }
+  footer .links a { margin: 0 10px; }
+
+  /* ===== Documents ===== */
+  section.docs {
+    background: var(--bg);
+    padding: 120px 24px;
+    text-align: center;
+  }
+  section.docs h2 {
+    font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  section.docs .sub {
+    color: var(--text-secondary);
+    font-size: 17px;
+    margin-top: 12px;
+  }
+  .doc-grid {
+    max-width: 860px;
+    margin: 48px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .doc-card {
+    background: var(--bg-alt);
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .doc-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+  .doc-card .doc-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(0,113,227,0.1);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .doc-card .doc-icon svg { width: 24px; height: 24px; }
+  .doc-card h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .doc-card .doc-meta { font-size: 13px; color: var(--text-secondary); }
+  .doc-card .doc-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .doc-actions a {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 980px;
+    transition: background .25s, transform .25s;
+  }
+  .doc-actions a:hover { transform: translateY(-1px); }
+  .doc-actions .view { background: rgba(0,113,227,0.1); color: var(--accent); }
+  .doc-actions .view:hover { background: rgba(0,113,227,0.18); }
+  .doc-actions .dl { background: var(--accent); color: #fff; }
+  .doc-actions .dl:hover { background: #0077ed; }
+
+  /* ===== Scroll reveal ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s cubic-bezier(.2,.6,.2,1), transform .8s cubic-bezier(.2,.6,.2,1);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body data-page-node-id="wVeBaM1vOtBG3LyIR3HOJr">
+
+<!-- Nav -->
+<nav data-page-node-id="TPkHIgvRXW3NBGbH8Kh0Lm">
+  <a data-page-node-id="fO5hF593O5jR9x0Jnk963p" class="logo" href="#top">
+    <svg data-page-node-id="h9tw5UiWId6PdbthoFxJsT" viewBox="0 0 24 24" fill="none"><rect data-page-node-id="tIKK5UD9t37K6DFk66hAUi" x="4" y="2.5" width="16" height="19" rx="3" stroke="currentColor" stroke-width="2"></rect><path data-page-node-id="oDqCAmyUQIj1AfR8GtVFxZ" d="M8 8h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    InkCard
+  </a>
+  <a data-page-node-id="MdIxvdnoH9H8NHwvTYs68b" class="nav-link" href="#features">Features</a>
+  <a data-page-node-id="NCHFdnN01oFlLMmy6mh1z4" class="nav-link" href="#design">Design</a>
+  <a data-page-node-id="9lF1qwgKE1CDnHdpWHerX5" class="nav-link" href="#docs">Documents</a>
+  <a data-page-node-id="ehFeGQTBHfVE6U0t5e95aI" class="nav-link" href="#download">Download</a>
+  <select class="lang-select" id="langSelect" aria-label="Language">
+    <option value="auto">AUTO</option>
+    <option value="en">EN</option>
+    <option value="zh">中文</option>
+  </select>
+</nav>
+
+<!-- Hero -->
+<header data-page-node-id="4sLfVY82hKeMEKohyBLBMO" class="hero" id="top">
+  <div data-page-node-id="04TzlbQhnxtWFgmFjsYiOB" class="eyebrow">InkCard · E-Paper Creative Studio</div>
+  <h1 data-page-node-id="9dvG732DbOCmKnzBiWcubf">Every screen,<br data-page-node-id="whSNepJj3Y8MXP9G4HEWnt">your canvas.</h1>
+  <p data-page-node-id="OM9tay1NO5hAUt8X5wcRPF" class="sub">The smart companion app for e-paper badges, photo frames and fridge magnets. Design anything, project it to the screen in one tap.</p>
+  <div data-page-node-id="C0lB3MDBq2ogZxvI9Ux9xp" class="cta-row">
+    <a data-page-node-id="xPB7wyHW85VDyVSQwnL6bM" class="btn btn-primary" href="#download">Download Now</a>
+    <a data-page-node-id="2e0N6E1MID0gHiAaVROdK7" class="btn btn-ghost" href="#features">Explore Features ›</a>
+  </div>
+  <div data-page-node-id="kMGB3nH2nYiJXMEtC6byGY" class="device" aria-hidden="true">
+    <div data-page-node-id="s7lJOfO3n4kUtJuBpbbGjK" class="screen">
+      <div data-page-node-id="INzxHAhKog5FMa3eATPQXl" class="ink-word">Hello <span data-page-node-id="P6XPyOsZrnjCUn1a3VuAw8" class="r">·</span> <span data-page-node-id="ZveEWxDWVpz0nDyACMkmGE" class="y">World</span></div>
+      <div data-page-node-id="8sbwJeIHNXoe93unLLbGOp" class="divider"></div>
+      <div data-page-node-id="DmjmuzXwi3vlA6NF12EXAx" class="tagline">Do it yourself with me</div>
+    </div>
+  </div>
+</header>
+
+<!-- Features -->
+<section data-page-node-id="GZXTALx4qk3dVCfllRIC1k" class="features" id="features">
+  <div data-page-node-id="NdEVuOBjnNklhcRcKrnO9g" class="section-head reveal">
+    <h2 data-page-node-id="0lnjjF363YUSth2T6mZrt1">Creating has never been easier.</h2>
+    <p data-page-node-id="SD7eQQWtW4CiMLalGjFlBi">From background to text — everything is in your hands.</p>
+  </div>
+  <div data-page-node-id="f7bhIWA6P1ndy4E3CEBgDe" class="grid">
+    <div data-page-node-id="vb5SKIBvCdPtsnmbKga72y" class="card reveal">
+      <div data-page-node-id="7POBTDNq2gOiWiqgkjicLt" class="icon"><svg data-page-node-id="daFuqLL4cqJT5KLCBZKu0B" viewBox="0 0 24 24" fill="none"><rect data-page-node-id="dbxlmOUcbO9y8IsRGS5DHP" x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"></rect><circle data-page-node-id="pWqIYSecF69ZZBjDaYg2Vi" cx="9" cy="9" r="2" fill="currentColor"></circle><path data-page-node-id="b6BOXwvCfTYvrBe6IfIXUF" d="M21 15l-4.5-4.5L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      <h3 data-page-node-id="bUsLUJQbCBZ5FtGom24rwv">Background Templates</h3>
+      <p data-page-node-id="FgEsOHIOd2NAvEgXZp4QVr">Photos from your gallery or beautifully crafted system templates — mix and match freely.</p>
+    </div>
+    <div data-page-node-id="wOlrhkHpHEUhLPqBCYuKO5" class="card reveal">
+      <div data-page-node-id="XF7UZndvT6lEafeCruqwuu" class="icon"><svg data-page-node-id="5HKyF1HClJXHLvkTx2YcYv" viewBox="0 0 24 24" fill="none"><path data-page-node-id="LSiPjz9eFFy7MdmCFdqanv" d="M4 6V4h16v2M12 4v16m-3 0h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+      <h3 data-page-node-id="owBvKOTvhwoBeu6iAPziMs">Text Layout</h3>
+      <p data-page-node-id="MvNYsTRxpOPElvDX7Pephz">Adjustable font sizes from 14 to 72, with drag-to-position and pinch-to-zoom built right in.</p>
+    </div>
+    <div data-page-node-id="McHvI1Hfl7Z8VwiEGLcVTF" class="card reveal">
+      <div data-page-node-id="RYB2sbbyN7Vu2tL5zkjr5K" class="icon"><svg data-page-node-id="pveEWTx4fGaHL10F85jKpQ" viewBox="0 0 24 24" fill="none"><path data-page-node-id="hzA7I82uAlovnvMkfWvTZn" d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></div>
+      <h3 data-page-node-id="xqoSnH4HNEGJTPlXnTFCaG">Bluetooth Projection</h3>
+      <p data-page-node-id="edoIVtQunN21uhZPAMgjOM">Send your design over Bluetooth with a single tap.</p>
+    </div>
+    <div data-page-node-id="sAYoVfnaLCGTpFPlFDESkn" class="card reveal">
+      <div data-page-node-id="nCKqrLU64GdwiTHUiWd2Z4" class="icon"><svg data-page-node-id="xfpDgQYI1XUdaKL9Hspooh" viewBox="0 0 24 24" fill="none"><rect data-page-node-id="LhJ3KWniEQQC8gzAA4gWNx" x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"></rect><path data-page-node-id="dDK35Mq4TxtiZAqJZnTCoS" d="M3 10h18" stroke="currentColor" stroke-width="2"></path></svg></div>
+      <h3 data-page-node-id="TWu5e6TdQPc1eTUXZWfrKk">Image Algorithms</h3>
+      <p data-page-node-id="ykSpdGUEXFIonytPcLIJfG">Dithering creates rich color depth, grayscale boosts contrast — photos look their best on e-paper.</p>
+    </div>
+    <div data-page-node-id="43E2lEou8XD7DNWebrEi7J" class="card reveal">
+      <div data-page-node-id="UABdoA76JQ1ckgjWpDrzqY" class="icon"><svg data-page-node-id="nUChCOYkJZsvdNyls9afyl" viewBox="0 0 24 24" fill="none"><path data-page-node-id="Bolz98nOCyjNGfbHDz44Lf" d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></div>
+      <h3 data-page-node-id="fedBNbrDvpR7zsissUn8tQ">OTA Updates · Multilingual</h3>
+      <p data-page-node-id="DPvCDb5zHsx2XSPKTaCJow">Keep your device up to date with OTA firmware upgrades. Interface follows your system language, with privacy built in.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Dark showcase -->
+<section data-page-node-id="AWVM5icz0J74mYVjCZ0WdQ" class="dark" id="design">
+  <div data-page-node-id="aXYGYZEaa9DK1HzB2iodAG" class="reveal">
+    <h2 data-page-node-id="CrHUaFDb5Wvh8tF8OzEXuz">One display,<br data-page-node-id="ZAYLlDt79ys19OGDu0BMfU">a thousand expressions.</h2>
+    <p data-page-node-id="knFQo2H822o51FxjvpwADl">InkCard works hand in hand with Holyiot e-paper devices. Four/Six-Color ink screen, 180° viewing angle and QI wireless charging — your creations stay vivid, all day long.</p>
+  </div>
+  <div data-page-node-id="32uOniRNrXBiUA1JIlqCLu" class="spec-row reveal">
+    <div data-page-node-id="NR4W4coROeJ9yWxJ4otuHH" class="spec"><div data-page-node-id="290i8LQov8BMpA2Ga2Q7gD" class="num">4/6-color</div><div data-page-node-id="IpEBnI6jmJO9oKRa3J66GE" class="label">E-Ink Display</div></div>
+    <div data-page-node-id="DFiZ32Bobn778R0IbpSP0J" class="spec"><div data-page-node-id="oeehS7n9xJUQLFacydqV5a" class="num">180°</div><div data-page-node-id="lXCLXFMUDCSDFt7Zqykb5X" class="label">Viewing Angle</div></div>
+    <div data-page-node-id="6JNGtQtmQErkO7ZHY6lxiK" class="spec"><div data-page-node-id="yvn8wM4nW1DyF933p7JchB" class="num">QI</div><div data-page-node-id="HJIn8Pq0kjV6e6nTV37ZRp" class="label">Wireless Charging</div></div>
+    <div data-page-node-id="UH2EuV76Cq13SQe6xgq49t" class="spec"><div data-page-node-id="WtWSoeVbGwSfkPoH1r5ISH" class="num">BLE</div><div data-page-node-id="hPBul2mCf54KxEka1L5Wzm" class="label">Low Energy Bluetooth</div></div>
+  </div>
+</section>
+
+<!-- Documents -->
+<section data-page-node-id="9oTEucegHOGW18cf81b5iW" class="docs" id="docs">
+  <div data-page-node-id="VJCieFs5ViehDRxHDPS5es" class="reveal">
+    <h2 data-page-node-id="UUdoulIYBrOrgxciVTxFFq">Documents &amp; Support.</h2>
+    <p data-page-node-id="DlFBcGQ4NP0yc0oVtkLxXf" class="sub">Read the official user manual online, or download it to your device.</p>
+    <div data-page-node-id="FbepVwOElHgx46yATfQXJF" class="doc-grid">
+      <div data-page-node-id="FRgyaNGNAsEjFaL5trC7wt" class="doc-card">
+        <div data-page-node-id="i6zUEsU461f08G04UcpLJp" class="doc-icon"><svg data-page-node-id="hSV6jDhVagsjYE5gUG2Yit" viewBox="0 0 24 24" fill="none"><path data-page-node-id="JyovJPeseNbH2RBSDhPVj9" d="M6 2h8l4 4v16H6V2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path data-page-node-id="fhL6XwkFQkZYEDaEz2X8mr" d="M14 2v4h4M9 12h6M9 16h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></div>
+        <h3 data-page-node-id="1iRiqVPzlGOrzgbci1GnOW">InkCard User Manual (English)</h3>
+        <div data-page-node-id="VjQLvQpBHPx1LJH3rDY4kX" class="doc-meta">PDF · Version 1.0.137 · 2.6 MB</div>
+        <div data-page-node-id="jN96Exvwjj2Y3hpB6VtdBL" class="doc-actions">
+          <a data-page-node-id="qI1qvHs3IT3uhKSR5CcaYs" class="view" href="https://drive.google.com/file/d/1Y5GF1vBdL-4B3onQDTYVPvrcf7p_1rwT/view?usp=sharing" target="_blank" rel="noopener">View Online</a>
+          <a data-page-node-id="mkgRnnhOKhpm6qzqiG6iWh" class="dl" href="https://drive.google.com/file/d/1Y5GF1vBdL-4B3onQDTYVPvrcf7p_1rwT/view?usp=sharing" download="" style="text-decoration-line:none">Download</a>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- Download -->
+<section data-page-node-id="Lzyx5A8xxKvBw9bKBohQ2s" class="download" id="download">
+  <div data-page-node-id="9IHeJ7gV8rlQA1Rb4orfIt" class="reveal">
+    <h2 data-page-node-id="BDsw7q2EK5R7cXJqYdyqCv">Start creating, today.</h2>
+    <p data-page-node-id="0nHSAjLi3WRDAXKuxfMZtz" class="sub">Free to download. Requires iOS 13.0+ or Android 8.0+.</p>
+    <div data-page-node-id="h1Dy9R5ZqwNF5mYhNjC4mN" class="store-badges">
+      <a data-page-node-id="zejEWXa1D1B6FnJrNOeW3Q" class="store-badge" href="https://apps.apple.com/au/app/inkcard/id6754587798" target="_blank" rel="noopener">
+        <svg data-page-node-id="Ul9hgCDifXn7tLBUSMidH8" viewBox="0 0 24 24" fill="#fff"><path data-page-node-id="aBz37DqcHEnzbf3WQkJKph" d="M17.05 12.54c-.03-2.89 2.36-4.28 2.47-4.35-1.34-1.97-3.44-2.24-4.19-2.27-1.78-.18-3.48 1.05-4.38 1.05-.9 0-2.3-1.02-3.78-1-1.94.03-3.73 1.13-4.73 2.87-2.02 3.5-.52 8.68 1.45 11.52.96 1.39 2.11 2.95 3.62 2.89 1.45-.06 2-.93 3.76-.93s2.25.93 3.79.9c1.56-.03 2.55-1.41 3.51-2.81 1.1-1.62 1.56-3.19 1.58-3.27-.03-.02-3.07-1.18-3.1-4.6zM14.16 4.06c.8-.97 1.34-2.32 1.19-3.66-1.15.05-2.55.77-3.38 1.74-.74.86-1.39 2.23-1.22 3.55 1.29.1 2.6-.65 3.41-1.63z"></path></svg>
+        <span data-page-node-id="lPZwJPhGQrBHGEFRUNaMDk" class="txt"><span data-page-node-id="H6NXJiDADHxYvypzNwjom6" class="small">Download on the</span><span data-page-node-id="QN8j6uqTLisp6BAUeRA9Ua" class="big">App Store</span></span>
+      </a>
+      <a data-page-node-id="exqkXn6mpJB6BXFBAxYDcz" class="store-badge" href="https://play.google.com/store/apps/details?id=com.holyiot.page" target="_blank" rel="noopener">
+        <svg data-page-node-id="pRpehfy6q3X73DJB4UFj83" viewBox="0 0 24 24"><path data-page-node-id="RnsFItmpFaSI1jHSsr5nbz" fill="#00d2ff" d="M3.6 1.8L13.7 12 3.6 22.2c-.4-.3-.6-.8-.6-1.3V3.1c0-.5.2-1 .6-1.3z"></path><path data-page-node-id="CdGjkZrkStV0RAyjnhORcH" fill="#00f076" d="M16.9 8.8L13.7 12 3.6 1.8c.2-.1.4-.2.6-.2.3 0 .5.1.8.2l11.9 7z"></path><path data-page-node-id="nSLa1DaYusklkEuupZHI29" fill="#ff3a44" d="M16.9 15.2L5 22.2c-.3.1-.5.2-.8.2-.2 0-.4-.1-.6-.2L13.7 12l3.2 3.2z"></path><path data-page-node-id="Sd7ryAm0IWwpYNHmfX7XeA" fill="#ffbc00" d="M16.9 8.8l3.7 2.1c1 .6 1 2.1 0 2.7l-3.7 2.1-3.2-3.2 3.2-3.7z"></path></svg>
+        <span data-page-node-id="QcqrY8Mk2dtJlUAa5Sov52" class="txt"><span data-page-node-id="DkGN6V589MVNc15br9FYB6" class="small">Get it on</span><span data-page-node-id="creQifBKYw6QzeqQsziwDn" class="big">Google Play</span></span>
+      </a>
+    </div>
+    <div data-page-node-id="bOG9PVvnwpSnHSrJknOJ0T" class="store-badges" style="margin-top:16px">
+      <a data-page-node-id="752Dd2PxbH6e5pra1gb064" class="store-badge" href="https://www.pgyer.com/zhinengdiaopai" target="_blank" rel="noopener">
+        <svg data-page-node-id="axfeFY1m2zvFt0P1IuUqrw" viewBox="0 0 24 24" fill="#3ddc84"><path data-page-node-id="vfEqGFoDapAnaIh7eFH6Aw" d="M17.6 9.48l-1.84-.94 1.42-2.33c.14-.24.06-.54-.18-.68-.24-.14-.54-.06-.68.18l-1.46 2.4c-1.78-.76-3.9-.76-5.7 0L7.7 5.71c-.14-.24-.44-.32-.68-.18-.24.14-.32.44-.18.68l1.42 2.33-1.85.94c-2.04 1.04-3.24 3.06-3.24 5.3h17.68c0-2.24-1.2-4.26-3.25-5.3zM9.5 12.5c-.44 0-.8-.36-.8-.8s.36-.8.8-.8.8.36.8.8-.36.8-.8.8zm5 0c-.44 0-.8-.36-.8-.8s.36-.8.8-.8.8.36.8.8-.36.8-.8.8z"></path><path data-page-node-id="x7ssNG1biYCF0bu9Z2dlwy" d="M3.17 15.78c0 1.19.44 2.29 1.18 3.16l-.02 3.56c0 .55.45 1 1 1h1.2c.55 0 1-.45 1-1v-1.5h9.5v1.5c0 .55.45 1 1 1h1.2c.55 0 1-.45 1-1v-3.56c.74-.87 1.18-1.97 1.18-3.16H3.17z"></path></svg>
+        <span data-page-node-id="4dLXwe9ywQ4IAhhVg5xdxk" class="txt"><span data-page-node-id="ZuJHMkDBPFoWCakkRHdDwZ" class="small">Android</span><span data-page-node-id="TQBFzAub42W3pTyAewGcEN" class="big">Direct Download</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer data-page-node-id="vGN1Vq9JnGUpREkuD7ExTQ">
+  <div data-page-node-id="pnVj2HkoGKUKZ6ISf7enoJ" class="links">
+    <a data-page-node-id="7zlpuCM80Y2UZmhC0HEJQD" href="https://apps.apple.com/au/app/inkcard/id6754587798" target="_blank" rel="noopener">App Store</a>
+    <a data-page-node-id="iXgV00fnSVzaq9tNZpP3Xq" href="https://play.google.com/store/apps/details?id=com.holyiot.page" target="_blank" rel="noopener">Google Play</a>
+    <a data-page-node-id="fxjRB9JhF9q0ntjLNqZGyg" href="http://www.holyiot.com" target="_blank" rel="noopener">Official Website</a>
+  </div>
+  <div data-page-node-id="NmQDLfG5zzPvzptNtNZD9V">InkCard — Shenzhen Holyiot Technology Co., Ltd.</div>
+  <div data-page-node-id="q2jfoHPLJT3pYPJjdn0NlV" style="margin-top:6px;opacity:.6">The creative tool built for e-paper. Unleash your personality and inspiration.</div>
+</footer>
+
+<script data-page-node-id="cCGqnX65VWCIuxjjUf8PWi" data-pnid-children="x46MbsVpyQ5bA7luN0cliE">
+  // Scroll reveal animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+<script>
+  // ===== i18n 中英文切换（AUTO / EN / 中文）=====
+  (function () {
+    var KEY = 'inkcard-lang';
+    var T = {
+      en: {
+        title: 'InkCard — Your E-Paper, Your Canvas',
+        nav_features: 'Features', nav_design: 'Design', nav_docs: 'Documents', nav_download: 'Download',
+        eyebrow: 'InkCard · E-Paper Creative Studio',
+        h1: 'Every screen,<br>your canvas.',
+        heroSub: 'The smart companion app for e-paper badges, photo frames and fridge magnets. Design anything, project it to the screen in one tap.',
+        btnPrimary: 'Download Now', btnGhost: 'Explore Features ›',
+        tagline: 'Do it yourself with me',
+        featH2: 'Creating has never been easier.',
+        featP: 'From background to text — everything is in your hands.',
+        cards: [
+          ['Background Templates', 'Photos from your gallery or beautifully crafted system templates — mix and match freely.'],
+          ['Text Layout', 'Adjustable font sizes from 14 to 72, with drag-to-position and pinch-to-zoom built right in.'],
+          ['Bluetooth Projection', 'Send your design over Bluetooth with a single tap.'],
+          ['Image Algorithms', 'Dithering creates rich color depth, grayscale boosts contrast — photos look their best on e-paper.'],
+          ['OTA Updates · Multilingual', 'Keep your device up to date with OTA firmware upgrades. Interface follows your system language, with privacy built in.']
+        ],
+        darkH2: 'One display,<br>a thousand expressions.',
+        darkP: 'InkCard works hand in hand with Holyiot e-paper devices. Four/Six-Color ink screen, 180° viewing angle and QI wireless charging — your creations stay vivid, all day long.',
+        specs: [['4/6-color', 'E-Ink Display'], ['180°', 'Viewing Angle'], ['QI', 'Wireless Charging'], ['BLE', 'Low Energy Bluetooth']],
+        docsH2: 'Documents & Support.',
+        docsSub: 'Read the official user manual online, or download it to your device.',
+        docCards: [
+          ['InkCard User Manual (English)', 'PDF · Version 1.0.137 · 2.6 MB', 'View Online', 'Download'],
+          ['InkCard 操作手册（中文版）', 'PDF · Version 1.0.137 · 2.7 MB', 'View Online', 'Download']
+        ],
+        dlH2: 'Start creating, today.',
+        dlSub: 'Free to download. Requires iOS 13.0+ or Android 8.0+.',
+        badges: [['Download on the', 'App Store'], ['Get it on', 'Google Play'], ['Android', 'Direct Download']],
+        footerLinks: ['App Store', 'Google Play', 'Official Website'],
+        footerCompany: 'InkCard — Shenzhen Holyiot Technology Co., Ltd.',
+        footerTagline: 'The creative tool built for e-paper. Unleash your personality and inspiration.'
+      },
+      zh: {
+        title: 'InkCard — 电子纸，随心创作',
+        nav_features: '功能', nav_design: '设计', nav_docs: '文档', nav_download: '下载',
+        eyebrow: 'InkCard · 电子纸创作工具',
+        h1: '每一块屏幕，<br>都是你的画布。',
+        heroSub: '为电子纸胸牌、相框与冰箱贴打造的智能伴侣应用。随心设计，一键投送到屏幕。',
+        btnPrimary: '立即下载', btnGhost: '了解功能 ›',
+        tagline: '随心创作，与我同行',
+        featH2: '创作，从未如此简单。',
+        featP: '从背景到文字——一切尽在你的掌控。',
+        cards: [
+          ['背景模板', '手机相册图片或精美系统模板——自由搭配，随心组合。'],
+          ['文字排版', '字号 14–72 可调，支持拖拽定位与双指缩放。'],
+          ['蓝牙投送', '一键通过蓝牙将设计发送到设备。'],
+          ['图像算法', '抖动算法营造丰富色彩层次，灰度算法增强对比——照片在电子纸上呈现更佳效果。'],
+          ['OTA 升级 · 多语言', '通过 OTA 固件升级保持设备最新。界面语言跟随系统，隐私无忧。']
+        ],
+        darkH2: '一块屏幕，<br>千种表达。',
+        darkP: 'InkCard 与 Holyiot 电子纸设备深度协同。四色/六色墨水屏、180° 广视角、QI 无线充电——让你的创作全天鲜活呈现。',
+        specs: [['四/六色', '墨水屏'], ['180°', '可视角度'], ['QI', '无线充电'], ['BLE', '低功耗蓝牙']],
+        docsH2: '文档与支持。',
+        docsSub: '在线阅读官方用户手册，或下载到您的设备。',
+        docCards: [
+          ['InkCard 用户手册（英文版）', 'PDF · 版本 1.0.137 · 2.6 MB', '在线查看', '下载'],
+          ['InkCard 用户手册（中文版）', 'PDF · 版本 1.0.137 · 2.7 MB', '在线查看', '下载']
+        ],
+        dlH2: '现在，开始你的创作。',
+        dlSub: '免费下载。需要 iOS 13.0+ 或 Android 8.0+。',
+        badges: [['下载于', 'App Store'], ['获取于', 'Google Play'], ['安卓版', '直接下载']],
+        footerLinks: ['App Store', 'Google Play', '官方网站'],
+        footerCompany: 'InkCard — 深圳市弘毅云佳科技有限公司',
+        footerTagline: '为电子纸而生的创作工具，释放个性与灵感。'
+      }
+    };
+
+    function getMode() {
+      var m = null;
+      try { m = localStorage.getItem(KEY); } catch (e) {}
+      return (m === 'en' || m === 'zh') ? m : 'auto';
+    }
+    function effLang() {
+      var m = getMode();
+      if (m === 'en' || m === 'zh') return m;
+      return (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+    }
+
+    function apply(lang) {
+      var t = T[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.title = t.title;
+
+      var navLinks = document.querySelectorAll('nav .nav-link');
+      ['features', 'design', 'docs', 'download'].forEach(function (k, i) {
+        if (navLinks[i]) navLinks[i].textContent = t['nav_' + k];
+      });
+
+      var hero = document.querySelector('.hero');
+      hero.querySelector('.eyebrow').textContent = t.eyebrow;
+      hero.querySelector('h1').innerHTML = t.h1;
+      hero.querySelector('.sub').textContent = t.heroSub;
+      hero.querySelector('.btn-primary').textContent = t.btnPrimary;
+      hero.querySelector('.btn-ghost').textContent = t.btnGhost;
+      hero.querySelector('.device .tagline').textContent = t.tagline;
+
+      var sh = document.querySelector('.features .section-head');
+      sh.querySelector('h2').textContent = t.featH2;
+      sh.querySelector('p').textContent = t.featP;
+      var cards = document.querySelectorAll('.features .card');
+      t.cards.forEach(function (c, i) {
+        if (cards[i]) {
+          cards[i].querySelector('h3').textContent = c[0];
+          cards[i].querySelector('p').textContent = c[1];
+        }
+      });
+
+      var dark = document.querySelector('section.dark');
+      dark.querySelector('h2').innerHTML = t.darkH2;
+      dark.querySelector('p').textContent = t.darkP;
+      var specs = document.querySelectorAll('.spec');
+      t.specs.forEach(function (s, i) {
+        if (specs[i]) {
+          specs[i].querySelector('.num').textContent = s[0];
+          specs[i].querySelector('.label').textContent = s[1];
+        }
+      });
+
+      var docs = document.querySelector('section.docs');
+      docs.querySelector('h2').textContent = t.docsH2;
+      docs.querySelector('.sub').textContent = t.docsSub;
+      var dcards = docs.querySelectorAll('.doc-card');
+      t.docCards.forEach(function (c, i) {
+        if (dcards[i]) {
+          dcards[i].querySelector('h3').textContent = c[0];
+          dcards[i].querySelector('.doc-meta').textContent = c[1];
+          var acts = dcards[i].querySelectorAll('.doc-actions a');
+          if (acts[0]) acts[0].textContent = c[2];
+          if (acts[1]) acts[1].textContent = c[3];
+        }
+      });
+
+      var dl = document.querySelector('section.download');
+      dl.querySelector('h2').textContent = t.dlH2;
+      dl.querySelector('.sub').textContent = t.dlSub;
+      var badges = dl.querySelectorAll('.store-badge');
+      badges.forEach(function (b, i) {
+        if (t.badges[i]) {
+          b.querySelector('.small').textContent = t.badges[i][0];
+          b.querySelector('.big').textContent = t.badges[i][1];
+        }
+      });
+
+      var flinks = document.querySelectorAll('footer .links a');
+      t.footerLinks.forEach(function (s, i) { if (flinks[i]) flinks[i].textContent = s; });
+      var fdivs = document.querySelectorAll('footer > div:not(.links)');
+      if (fdivs[0]) fdivs[0].textContent = t.footerCompany;
+      if (fdivs[1]) fdivs[1].textContent = t.footerTagline;
+    }
+
+    var sel = document.getElementById('langSelect');
+    sel.value = getMode();
+    apply(effLang());
+    sel.addEventListener('change', function () {
+      try { localStorage.setItem(KEY, sel.value); } catch (e) {}
+      apply(effLang());
+    });
+  })();
+</script>
+
+
+</body></html>
